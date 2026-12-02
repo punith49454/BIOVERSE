@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BIOVERSE — India's Living Atlas | Flora & Fauna Identifier</title>
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════════
+       TOP NAVIGATION BAR
+       ═══════════════════════════════════════════════════════════════════════════ -->
+  <header>
+    <nav class="navbar">
+      <a href="#home" class="nav-brand">
+        <svg class="brand-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 2-11 5 4-2 7.7-.6 10-1.5-1.5 2-6.5 4.5-9 6.5 3-1 6-2 9-2-4 3-7 4-10 6 3-1 5-2 8-2-3 2.5-5 4.5-8 6 1.5-.5 3-1.5 4.5-2.5-3 2-6 3.5-9 4.5z"/>
+        </svg>
+        <span>BIOVERSE</span>
+      </a>
+
+      <ul class="nav-menu">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#mapSection">Explore Map</a></li>
+        <li><a href="#speciesSection">Species Atlas</a></li>
+        <li><a href="#aiSection">AI Identifier</a></li>
+        <li><a href="#experienceSection">3D & AR Hub</a></li>
+        <li><a href="#techStackSection">About</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="nav-icon-btn" title="Search Atlas" onclick="document.getElementById('speciesSearchInput').focus()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <button class="nav-icon-btn" title="User Profile">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ═══════════════════════════════════════════════════════════════════════════
+         1. LANDING PAGE / HERO SECTION
+         ═══════════════════════════════════════════════════════════════════════════ -->
+    <section class="hero-section" id="home">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <div class="hero-logo-box">
+          <svg class="hero-logo-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 2-11 5 4-2 7.7-.6 10-1.5-1.5 2-6.5 4.5-9 6.5 3-1 6-2 9-2-4 3-7 4-10 6 3-1 5-2 8-2-3 2.5-5 4.5-8 6 1.5-.5 3-1.5 4.5-2.5-3 2-6 3.5-9 4.5z"/>
+          </svg>
+          <div>
+            <h1 class="hero-logo-title">BIOVERSE</h1>
+            <p class="hero-logo-sub">India's Living Atlas</p>
+          </div>
+        </div>
+
+        <h2 class="hero-headline">Explore. <span>Learn.</span> Protect.</h2>
+        <p class="hero-description">
+          Discover India's rich biodiversity — from majestic apex predators to delicate endemic blooms. Find, explore and help protect the species that make our planet home.
+        </p>
+
+        <a href="#speciesSection" class="hero-btn">
+          <span>Start Exploring</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <!-- Quick Stats Bar -->
+      <div class="hero-stats-bar">
+        <div class="stat-item">
+          <div class="stat-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <div>
+            <div class="stat-num">1,20,000+</div>
+            <div class="stat-label">Species in India</div>
+          </div>
+        </div>
+
+        <div class="stat-item">
+          <div class="stat-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+          </div>
+          <div>
+            <div class="stat-num">36</div>
+            <div class="stat-label">Biodiversity Hotspots</div>
+          </div>
+        </div>
+
+        <div class="stat-item">
+          <div class="stat-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <div>
+            <div class="stat-num">4</div>
+            <div class="stat-label">Major Habitat Types</div>
+          </div>
+        </div>
+
+        <div class="stat-item">
+          <div class="stat-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+          </div>
+          <div>
+            <div class="stat-num">1</div>
+            <div class="stat-label">Shared Planet</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════════
+         2. INTERACTIVE INDIA MAP & STATE DISTRIBUTION
+         ═══════════════════════════════════════════════════════════════════════════ -->
+    <section class="map-section section-padding" id="mapSection">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/></svg>
+            Geographic Habitat Mapping
+          </div>
+          <h2 class="section-title">Explore by Region & State Ratio</h2>
+          <p class="section-desc">Select an Indian region or state below to explore native wildlife distribution ratios and primary national park corridors.</p>
+        </div>
+
+        <div class="map-layout">
+          <!-- Left Sidebar Controls -->
+          <div class="map-sidebar">
+            <div class="select-state-box">
+              <label style="display: block; font-size: 0.75rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; margin-bottom: 6px;">Select State</label>
+              <select onchange="handleStateSelect(this.value)">
+                <option value="">All States in India</option>
+                <option value="Karnataka" selected>Karnataka</option>
+                <option value="Madhya Pradesh">Madhya Pradesh</option>
+                <option value="Kerala">Kerala</option>
+                <option value="Tamil Nadu">Tamil Nadu</option>
+                <option value="Maharashtra">Maharashtra</option>
+                <option value="Assam">Assam</option>
+                <option value="Uttarakhand">Uttarakhand</option>
+                <option value="Ladakh">Ladakh</option>
+                <option value="Rajasthan">Rajasthan</option>
+                <option value="West Bengal">West Bengal</option>
+              </select>
+            </div>
+
+            <div class="region-pills">
+              <button class="region-pill-btn active" onclick="selectRegionFilter('western_ghats', this)">
+                <svg class="region-pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
+                <span>Western Ghats</span>
+              </button>
+              <button class="region-pill-btn" onclick="selectRegionFilter('coastal', this)">
+                <svg class="region-pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20"/><path d="M20 12c0 4.4-3.6 8-8 8s-8-3.6-8-8"/></svg>
+                <span>Coastal Region</span>
+              </button>
+              <button class="region-pill-btn" onclick="selectRegionFilter('deccan', this)">
+                <svg class="region-pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+                <span>Deccan Plateau</span>
+              </button>
+              <button class="region-pill-btn" onclick="selectRegionFilter('forests', this)">
+                <svg class="region-pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+                <span>Central Forest Region</span>
+              </button>
+              <button class="region-pill-btn" onclick="selectRegionFilter('grasslands', this)">
+                <svg class="region-pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20h18"/><path d="M7 20V10l5 5 5-8v13"/></svg>
+                <span>Grasslands & Floodplains</span>
+              </button>
+            </div>
+
+            <!-- Region Thumbnails -->
+            <div class="map-thumbnails-row" id="mapThumbnailsContainer"></div>
+          </div>
+
+          <!-- Right Map Viewport -->
+          <div class="map-viewport-container">
+            <div class="map-controls-overlay">
+              <button class="map-toggle-btn active">Map</button>
+              <button class="map-toggle-btn">Satellite</button>
+              <button class="map-zoom-btn" title="Zoom in">+</button>
+              <button class="map-zoom-btn" title="Zoom out">-</button>
+            </div>
+
+            <!-- Stylized Topographic SVG Map of India -->
+            <svg class="india-svg-map" viewBox="0 0 1000 900" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="mapGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#10b981" stop-opacity="0.3"/>
+                  <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <path class="map-state-path highlighted" d="M330,120 L370,100 L410,140 L450,180 L420,240 L470,260 L540,250 L610,280 L730,280 L800,290 L880,330 L840,380 L780,390 L750,450 L720,510 L640,540 L590,620 L510,720 L440,820 L390,830 L360,780 L340,680 L310,580 L280,480 L290,380 L280,310 L330,220 Z"/>
+              <path d="M330,220 Q440,320 540,250 M290,380 Q450,440 720,510 M310,580 Q440,620 640,540 M340,680 Q420,700 510,720" stroke="#1f3b2d" stroke-width="1.5" fill="none" stroke-dasharray="4,4"/>
+
+              <!-- Dynamic Map Hotspot Pinpoints -->
+              <g id="svgMapPinsGroup"></g>
+            </svg>
+
+            <!-- State Distribution Floating Card -->
+            <div class="map-info-card">
+              <div class="map-info-title">
+                <span id="mapInfoSpeciesName">Bengal Tiger</span>
+                <span class="map-info-badge badge-EN" id="mapInfoSpeciesBadge">Endangered</span>
+              </div>
+              <p class="map-info-tagline" id="mapInfoTagline">State distribution ratio across India:</p>
+              <div class="ratio-list" id="mapRatioList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════════
+         3. SPECIES GRID SECTION
+         ═══════════════════════════════════════════════════════════════════════════ -->
+    <section class="species-section section-padding" id="speciesSection">
+      <div class="container">
+        <div class="species-layout">
+          <!-- Left Sidebar Filters -->
+          <aside class="filters-sidebar">
+            <h3 style="font-size: 1.1rem; font-weight: 800; color: #fff; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 8px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg>
+              Filters
+            </h3>
+
+            <div class="filter-group-title">Habitat</div>
+            <div class="filter-options-list">
+              <label class="filter-radio-item">
+                <input type="radio" name="habitatFilter" value="all" checked>
+                <span>All Habitats</span>
+              </label>
+              <label class="filter-radio-item">
+                <input type="radio" name="habitatFilter" value="Forest">
+                <span>Forest</span>
+              </label>
+              <label class="filter-radio-item">
+                <input type="radio" name="habitatFilter" value="Grassland">
+                <span>Grassland</span>
+              </label>
+              <label class="filter-radio-item">
+                <input type="radio" name="habitatFilter" value="Wetland">
+                <span>Wetland</span>
+              </label>
+              <label class="filter-radio-item">
+                <input type="radio" name="habitatFilter" value="Mountain">
+                <span>Mountain</span>
+              </label>
+            </div>
+
+            <div class="filter-group-title">Endangered Status</div>
+            <div class="filter-options-list">
+              <label class="filter-radio-item">
+                <input type="radio" name="statusFilter" value="all" checked>
+                <span>All</span>
+              </label>
+              <label class="filter-radio-item">
+                <input type="radio" name="statusFilter" value="EN">
+                <span>Endangered</span>
+              </label>
+              <label class="filter-radio-item">
+                <input type="radio" name="statusFilter" value="VU">
+                <span>Vulnerable</span>
+              </label>
+              <label class="filter-radio-item">
+                <input type="radio" name="statusFilter" value="LC">
+                <span>Least Concern</span>
+              </label>
+            </div>
+
+            <button class="reset-filters-btn" onclick="resetAllFilters()">Reset Filters</button>
+          </aside>
+
+          <!-- Right Cards Grid -->
+          <div class="grid-main-area">
+            <div class="grid-main-header">
+              <div>
+                <h2 style="font-size: 1.4rem; font-weight: 800; color: #fff;">Species in Indian Ecosystems</h2>
+                <span style="font-size: 0.8rem; color: var(--text-dim);" id="resultsCountText">9 results</span>
+              </div>
+
+              <div style="display: flex; gap: 10px; align-items: center;">
+                <div class="grid-search-box">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <input type="text" id="speciesSearchInput" placeholder="Search species...">
+                </div>
+
+                <select class="grid-sort-select">
+                  <option value="relevance">Sort by: Relevance</option>
+                  <option value="endangered">Sort by: Risk Status</option>
+                  <option value="name">Sort by: Name (A-Z)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="cards-grid" id="speciesGridContainer"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════════
+         4. AI SPECIES IDENTIFIER SECTION
+         ═══════════════════════════════════════════════════════════════════════════ -->
+    <section class="ai-section section-padding" id="aiSection">
+      <div class="container">
+        <div class="ai-card-wrapper">
+          <div class="section-header" style="margin-bottom: 1.5rem;">
+            <div class="section-tag">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20"/><path d="m17 5-5-3-5 3"/><path d="m17 19-5 3-5-3"/><path d="M2 12h20"/></svg>
+              AI Vision Model (TensorFlow.js / Gemini API)
+            </div>
+            <h2 class="section-title">AI Species Identifier</h2>
+            <p class="section-desc">Not sure what you saw? Upload or drag a photo and let our AI identify the species for you!</p>
+          </div>
+
+          <div class="ai-grid">
+            <div class="ai-upload-box" id="aiDropArea">
+              <input type="file" id="aiFileInput" accept="image/*" style="display: none;">
+              <svg class="ai-upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+              </svg>
+              <div class="ai-upload-title">Drag & drop an image or <span style="color: var(--mint); text-decoration: underline;">Click to upload</span></div>
+              <div class="ai-upload-subtitle">Supports JPG, PNG, WEBP (Max 5MB)</div>
+            </div>
+
+            <!-- AI Result Card -->
+            <div class="ai-result-card" id="aiResultContainer">
+              <img src="https://images.unsplash.com/photo-1536514498073-50e69d39c6cf?auto=format&fit=crop&w=600&q=80" alt="Result" class="ai-result-img" id="aiResultImg">
+              <div class="ai-result-details">
+                <h4 style="font-size: 1.25rem; font-weight: 800; color: #fff;" id="aiResultName">Indian Peafowl</h4>
+                <p style="font-size: 0.8rem; color: var(--text-muted); font-style: italic;" id="aiResultSci">Pavo cristatus</p>
+                <span class="card-badge badge-LC" id="aiResultBadge">Least Concern</span>
+
+                <div class="confidence-bar-wrapper">
+                  <div class="confidence-label">
+                    <span>Confidence Score</span>
+                    <strong style="color: var(--mint);" id="aiResultConfidence">98.4%</strong>
+                  </div>
+                  <div class="confidence-fill-bg">
+                    <div class="confidence-fill-active"></div>
+                  </div>
+                </div>
+
+                <button class="hero-btn" style="padding: 8px 18px; font-size: 0.82rem; margin-top: 4px;" onclick="viewAIDetails()">
+                  <span>View Details</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step Timeline -->
+          <div class="ai-steps-row">
+            <div class="ai-step-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+              <span>1. Snap Photo</span>
+            </div>
+            <div class="ai-step-arrow">→</div>
+            <div class="ai-step-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+              <span>2. Upload File</span>
+            </div>
+            <div class="ai-step-arrow">→</div>
+            <div class="ai-step-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>3. AI Identify</span>
+            </div>
+            <div class="ai-step-arrow">→</div>
+            <div class="ai-step-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <span>4. Explore Profile</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════════
+         5. 3D BIODIVERSITY HABITAT & AR
+         ═══════════════════════════════════════════════════════════════════════════ -->
+    <section class="experience-section section-padding" id="experienceSection">
+      <div class="container">
+        <div class="habitat-3d-card">
+          <div class="habitat-3d-overlay"></div>
+          <div class="badge-360">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+            <span>360° Interactive View</span>
+          </div>
+
+          <div class="habitat-3d-content">
+            <h2 style="font-size: 2.2rem; font-weight: 800; color: #fff; margin-bottom: 0.75rem;">Experience Biodiversity in 3D</h2>
+            <p style="color: #cbd5e1; font-size: 0.95rem; margin-bottom: 1.75rem;">
+              Take an interactive virtual journey through India's pristine habitats and explore endangered species up close with spatial rendering.
+            </p>
+            <button class="hero-btn" onclick="launch3DExperience()">
+              <span>Explore 3D Habitat</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="extra-features-grid">
+          <div class="feature-tile" onclick="launch3DExperience()">
+            <div class="feature-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <div>
+              <div class="feature-title">Virtual Tours</div>
+              <div class="feature-desc">3D Photorealistic Habitats</div>
+            </div>
+          </div>
+
+          <div class="feature-tile" onclick="playAudioGuide()">
+            <div class="feature-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            </div>
+            <div>
+              <div class="feature-title">Audio Guides</div>
+              <div class="feature-desc">Naturalist narrations for each species</div>
+            </div>
+          </div>
+
+          <div class="feature-tile" onclick="triggerARMode()">
+            <div class="feature-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect width="8" height="8" x="8" y="8" rx="1"/></svg>
+            </div>
+            <div>
+              <div class="feature-title">Explore in AR</div>
+              <div class="feature-desc">Scan & project species in 3D</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════════
+         6. BOTTOM OVERVIEW & TECH STACK SHOWCASE
+         ═══════════════════════════════════════════════════════════════════════════ -->
+    <section class="showcase-footer" id="techStackSection">
+      <div class="container">
+        <div class="showcase-grid">
+          <div class="standout-box">
+            <div class="box-title">Why This Stands Out?</div>
+            <div class="standout-icons-row">
+              <div class="mini-badge-item">
+                <div class="mini-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/></svg>
+                </div>
+                <div class="mini-label">Interactive Map<br>+ Filters</div>
+              </div>
+              <div class="mini-badge-item">
+                <div class="mini-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                </div>
+                <div class="mini-label">AI Identification<br>(Computer Vision)</div>
+              </div>
+              <div class="mini-badge-item">
+                <div class="mini-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="m9 8 6 4-6 4Z"/></svg>
+                </div>
+                <div class="mini-label">3D / AR Experience<br>(High impact)</div>
+              </div>
+              <div class="mini-badge-item">
+                <div class="mini-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <div class="mini-label">Conservation<br>(Real-world actions)</div>
+              </div>
+              <div class="mini-badge-item">
+                <div class="mini-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m12 8 4 4-4 4"/></svg>
+                </div>
+                <div class="mini-label">Modern UI/UX<br>(Fast & intuitive)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="techstack-box">
+            <div class="box-title">Full-Stack Architecture (Suggested)</div>
+            <div class="tech-icons-row">
+              <div class="mini-badge-item">
+                <div class="mini-icon" style="color: #61dafb;">⚛️</div>
+                <div class="mini-label">React / JS<br><span style="color: #64748b;">(Frontend)</span></div>
+              </div>
+              <div class="mini-badge-item">
+                <div class="mini-icon" style="color: #22c55e;">☕ / 🟢</div>
+                <div class="mini-label">Java / Node<br><span style="color: #64748b;">(Spring / Express)</span></div>
+              </div>
+              <div class="mini-badge-item">
+                <div class="mini-icon" style="color: #10b981;">🍃</div>
+                <div class="mini-label">MongoDB / SQL<br><span style="color: #64748b;">(PostgreSQL)</span></div>
+              </div>
+              <div class="mini-badge-item">
+                <div class="mini-icon" style="color: #38bdf8;">🗺️</div>
+                <div class="mini-label">Leaflet / Mapbox<br><span style="color: #64748b;">(Spatial GIS)</span></div>
+              </div>
+              <div class="mini-badge-item">
+                <div class="mini-icon" style="color: #f97316;">🧠</div>
+                <div class="mini-label">TensorFlow / AI<br><span style="color: #64748b;">(Vision Model)</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="quote-card">
+            <div class="quote-text">
+              Because every<br><span>species matters 🌿</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align: center; color: #64748b; font-size: 0.8rem; border-top: 1px solid var(--border-subtle); padding-top: 1.5rem;">
+          BIOVERSE · India's Living Atlas · Protected under UN Sustainable Development Goal 15 (Life on Land)
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════════
+       SPECIES DETAIL MODAL / DRAWER
+       ═══════════════════════════════════════════════════════════════════════════ -->
+  <div class="profile-modal-overlay" id="speciesProfileModalOverlay" onclick="closeSpeciesProfile()">
+    <div class="profile-modal" onclick="event.stopPropagation()">
+      <div class="profile-modal-header">
+        <button class="back-btn" onclick="closeSpeciesProfile()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg>
+          <span>Back to Results</span>
+        </button>
+        <button class="nav-icon-btn" onclick="closeSpeciesProfile()" style="width: 32px; height: 32px;">✕</button>
+      </div>
+
+      <div class="profile-body-grid">
+        <div class="profile-photo-column">
+          <img src="" alt="" class="profile-main-image" id="modalMainPhoto">
+          <div class="profile-gallery-row" id="modalGalleryRow"></div>
+        </div>
+
+        <div class="profile-info-column">
+          <h2 class="profile-species-name" id="modalSpeciesName">Bengal Tiger</h2>
+          <p class="profile-species-sci" id="modalSpeciesSci">Panthera tigris tigris</p>
+          <div class="profile-status-tag">
+            <span class="card-badge badge-EN" id="modalStatusBadge">Endangered</span>
+          </div>
+
+          <div class="profile-quick-stats-grid">
+            <div class="quick-stat-item">
+              <svg class="quick-stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              <div>
+                <div class="quick-stat-label">Habitat</div>
+                <div class="quick-stat-value" id="modalHabitatVal">Forests, Grasslands</div>
+              </div>
+            </div>
+            <div class="quick-stat-item">
+              <svg class="quick-stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+              <div>
+                <div class="quick-stat-label">Region</div>
+                <div class="quick-stat-value" id="modalRegionVal">Central & Eastern India</div>
+              </div>
+            </div>
+            <div class="quick-stat-item">
+              <svg class="quick-stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>
+              <div>
+                <div class="quick-stat-label">Diet</div>
+                <div class="quick-stat-value" id="modalDietVal">Carnivore</div>
+              </div>
+            </div>
+            <div class="quick-stat-item">
+              <svg class="quick-stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <div>
+                <div class="quick-stat-label">Lifespan</div>
+                <div class="quick-stat-value" id="modalLifespanVal">10–15 years (wild)</div>
+              </div>
+            </div>
+          </div>
+
+          <p class="profile-desc-text" id="modalDesc"></p>
+
+          <div class="profile-tabs-nav">
+            <button class="profile-tab-btn active" onclick="switchProfileTab('Gallery', this)">Gallery</button>
+            <button class="profile-tab-btn" onclick="switchProfileTab('Facts', this)">Key Facts</button>
+            <button class="profile-tab-btn" onclick="switchProfileTab('Conservation', this)">Conservation</button>
+            <button class="profile-tab-btn" onclick="switchProfileTab('Similar', this)">Similar Species</button>
+          </div>
+
+          <div class="tab-content-panel" id="tabContentGallery">
+            <p style="color: var(--text-dim); font-size: 0.85rem;">Click on any gallery thumbnail on the left to inspect high-resolution field photography.</p>
+          </div>
+          <div class="tab-content-panel" id="tabContentFacts" style="display: none;"></div>
+          <div class="tab-content-panel" id="tabContentConservation" style="display: none;">
+            <p style="color: var(--text-dim); font-size: 0.85rem;">Protected under Schedule I of the Indian Wildlife Protection Act (1972) and monitored via Project Tiger camera-trap censuses.</p>
+          </div>
+          <div class="tab-content-panel" id="tabContentSimilar" style="display: none;">
+            <p style="color: var(--text-dim); font-size: 0.85rem;">Related Felidae: Asiatic Lion (Gir), Snow Leopard (Himalayas), Indian Leopard (Pan-India).</p>
+          </div>
+        </div>
+
+        <div class="profile-conservation-card">
+          <div class="conserve-title">Conservation Status</div>
+
+          <div class="conserve-iucn-box">
+            <div class="conserve-iucn-icon">!</div>
+            <div>
+              <div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">IUCN Red List</div>
+              <strong style="color: var(--status-en); font-size: 0.95rem;">Endangered</strong>
+            </div>
+          </div>
+
+          <div style="margin-bottom: 1rem;">
+            <div style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Population in Wild</div>
+            <div style="font-size: 1.1rem; font-weight: 800; color: #fff;" id="modalPopVal">~3,167 in India</div>
+          </div>
+
+          <div style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Threats</div>
+          <ul class="threats-list" id="modalThreatsList"></ul>
+
+          <button class="help-btn" onclick="alert('Connecting to Wildlife Trust of India & WWF India conservation initiatives.')">
+            Learn How to Help
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
